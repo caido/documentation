@@ -363,18 +363,6 @@ export const guidesSidebar: DefaultTheme.SidebarItem[] = [
     text: "Assistant",
     items: [
       {
-        text: "Generating CSRF PoCs",
-        link: "/app/guides/assistant_csrf",
-      },
-      {
-        text: "Prompting the Assistant to Explain Requests",
-        link: "/app/guides/assistant_explain",
-      },
-      {
-        text: "Changing the LLM Model",
-        link: "/app/guides/assistant_model",
-      },
-      {
         text: "Disabling the Assistant",
         link: "/app/guides/assistant_disable",
       },
