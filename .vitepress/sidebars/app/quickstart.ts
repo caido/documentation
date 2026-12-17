@@ -77,10 +77,6 @@ export const quickstartSidebar: DefaultTheme.SidebarItem[] = [
             link: "/app/quickstart/workflows",
           },
           {
-            text: "Assistant",
-            link: "/app/quickstart/assistant",
-          },
-          {
             text: "Environment",
             link: "/app/quickstart/environment",
           },
