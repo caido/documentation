@@ -4,7 +4,7 @@ description: "A guide to adding AI provider API keys in Caido."
 
 # Adding AI Provider
 
-In addition to the [Assistant](/app/guides/assistant_model.md), Caido offers several ways to connect an AI service. Open the account menu in the top-right corner, select `Settings`, then go to `AI` > `Providers`.
+Caido offers several ways to connect an AI service. Open the account menu in the top-right corner, select `Settings`, then go to `AI` > `Providers`.
 
 ## Connect a provider with an API key
 
