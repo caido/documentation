@@ -24,3 +24,15 @@ Requests in the Replay interface are referred to as "sessions". Each session is 
 Replay sessions can also be created manually by **clicking** on the `+ New Session` button and entering a connection URL.
 
 <img alt="Creating a new Replay session manually." src="/_images/replay_manual_session.png" center>
+
+## Displaying HTTP Method Badges
+
+You can display HTTP method badges next to each Replay session tab to quickly identify a request's method without opening it.
+
+To enable them, **click** the `Options` menu in the Replay interface and toggle on `Display method badges`.
+
+<img alt="Enabling Display method badges in the Replay Options menu." src="/_images/replay_badges_menu.png" center>
+
+Once enabled, each session tab displays its corresponding HTTP method badge.
+
+<img alt="Replay session tabs displaying HTTP method badges." src="/_images/replay_badges_ex.png" center>
