@@ -236,6 +236,15 @@ export const guidesSidebar: DefaultTheme.SidebarItem[] = [
     ],
   },
   {
+    text: "WS History",
+    items: [
+      {
+        text: "Applying Color to WS History table rows",
+        link: "/app/guides/ws_history_colors",
+      },
+    ],
+  },
+  {
     text: "Match & Replace",
     items: [
       {
