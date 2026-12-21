@@ -53,7 +53,7 @@ Caido offers **Workflows** as the equivalent for defining sequences of actionsâ€
 
 Burp exports specific settings as shareable configuration files and saves configuration profiles for reuse across projects.
 
-Caido has no unified configuration library like Burp. Instead, many feature pages offer their own export so you can save settings to disk, version-control them, and import them into new projectsâ€”workflows, filters, scopes, match-and-replace rules, and environment variables, each from its own interface. Some objects, such as **global workflows**, are available across all projects in an instance by default; switch a workflow to project-specific scope when you want it limited to one workspace.
+Caido does not keep one configuration library the way Burp does. Keyboard shortcuts and the sidebar layout export together from Settings. Workflows, filters, scopes, match and replace rules, and environment variables each export from their own interface, so you can save them to disk, version-control them, and import them into another project. Some objects, such as **global workflows**, are available across all projects in an instance by default; switch a workflow to project-specific scope when you want it limited to one workspace.
 
 #### Resources
 
@@ -64,3 +64,4 @@ Caido has no unified configuration library like Burp. Instead, many feature page
 - [Match & Replace](/app/quickstart/match_replace.md)
 - [Environment Variables](/app/quickstart/environment.md)
 - [Workspace](/app/quickstart/workspace.md)
+- [Importing and Exporting Settings](/app/guides/settings_import_export.md)

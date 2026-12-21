@@ -21,6 +21,8 @@ Once you're satisfied with the layout, click `Save` to apply it.
 
 To restore the default layout, click `↶`.
 
+To save this layout, or apply a layout from a file, see [Importing and Exporting Settings](/app/guides/settings_import_export.md).
+
 <img alt="Customize the Sidebar." src="/_images/general_usage_customize_sidebar.png" center>
 
 ## Resizing Panes

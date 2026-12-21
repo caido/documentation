@@ -160,6 +160,10 @@ export const guidesSidebar: DefaultTheme.SidebarItem[] = [
         text: "Creating Shortcuts",
         link: "/app/guides/shortcuts",
       },
+      {
+        text: "Importing and Exporting Settings",
+        link: "/app/guides/settings_import_export",
+      },
     ],
   },
   {
