@@ -71,7 +71,7 @@ To test your regular expressions, visit [regex101.com](https://regex101.com/).
 | Environment Variable | Replaces the match with the value of an environment variable. |
 | Workflow | Applies a workflow to the match. |
 
-When the matcher is `String`, the text replacer is labeled `String`. Header and query `Add`, `Update Value`, and `Update Param` actions use the same `String`, `Environment Variable`, and `Workflow` value options.
+When the matcher is `String`, the text replacer is labeled `String`. Header and query `Add`, `Update Value`, `Add Param`, and `Update Param` actions use the same `String`, `Environment Variable`, and `Workflow` value options.
 
 ::: tip
 To insert <code v-pre>{{name}}</code> literally in a `Term` or `String` value, prefix it with a backslash: <code v-pre>\\{{name}}</code>.
