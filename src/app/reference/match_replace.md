@@ -67,5 +67,12 @@ To test your regular expressions, visit [regex101.com](https://regex101.com/).
 
 | Replacer | Description |
 |----------|-------------|
-| Term | Replaces the match with a string value. |
+| Term | Replaces the match with a string value. Reference an environment variable with <code v-pre>{{name}}</code>. |
+| Environment Variable | Replaces the match with the value of an environment variable. |
 | Workflow | Applies a workflow to the match. |
+
+When the matcher is `String`, the text replacer is labeled `String`. Header and query `Add`, `Update Value`, and `Update Param` actions use the same `String`, `Environment Variable`, and `Workflow` value options.
+
+::: tip
+To insert <code v-pre>{{name}}</code> literally in a `Term` or `String` value, prefix it with a backslash: <code v-pre>\\{{name}}</code>.
+:::

@@ -32,6 +32,8 @@ If a `Global` environment variable and a custom environment variable share the s
 Environment variables set to `Secret` are obfuscated in both the frontend and on-disk.
 :::
 
+Environment variables can be inserted into [Match & Replace](/app/guides/match_replace_environment_variables.md) rules and [Replay](/app/guides/replay_environment_variables.md) requests.
+
 ---
 
 <div class="video small">
