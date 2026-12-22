@@ -264,6 +264,10 @@ export const guidesSidebar: DefaultTheme.SidebarItem[] = [
         link: "/app/guides/match_replace_capturing",
       },
       {
+        text: "Using Environment Variables",
+        link: "/app/guides/match_replace_environment_variables",
+      },
+      {
         text: "Encoding Body Data",
         link: "/app/guides/match_replace_encoding",
       },

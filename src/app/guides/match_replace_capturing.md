@@ -29,6 +29,8 @@ To reference the capturing groups in the `Replacer` input field, select `Term` a
 - `$1` to reference `key`.
 - `$2` to reference `value`.
 
+You can also reference an [environment variable](/app/guides/match_replace_environment_variables.md) in the `Term` with <code v-pre>{{name}}</code>.
+
 ::: warning NOTE
 Caido does not currently support look-around and backreference regular expressions.
 :::

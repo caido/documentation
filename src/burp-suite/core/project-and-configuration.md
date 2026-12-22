@@ -27,13 +27,14 @@ Caido offers native **Workspaces** to manage projects and persist traffic, scope
 
 Burp automatically modifies requests based on session state using macros and rules.
 
-Caido has no native session handling rule engine like Burp. Caido supports session and identity switching through **Environment Variables** (store tokens and credentials per context), **Workflows** (inject or refresh values on traffic), and **Match & Replace** rules (swap headers or cookies when rules are enabled). The **Authswap** community plugin adds quick switching between authentication contexts during manual testing. This covers many Burp session workflows but requires explicit setup rather than Burp's integrated macros and rules.
+Caido has no native session handling rule engine like Burp. Caido supports session and identity switching through **Environment Variables** (store tokens and credentials per context), **Workflows** (inject or refresh values on traffic), and **Match & Replace** rules (swap headers or cookies when rules are enabled, including [environment variable replacements](/app/guides/match_replace_environment_variables.md)). The **Authswap** community plugin adds quick switching between authentication contexts during manual testing. This covers many Burp session workflows but requires explicit setup rather than Burp's integrated macros and rules.
 
 #### Resources
 
 - [Environment Variables](/app/quickstart/environment.md)
 - [Workflows](/app/quickstart/workflows.md)
 - [Match & Replace](/app/quickstart/match_replace.md)
+- [Using Environment Variables in Match & Replace](/app/guides/match_replace_environment_variables.md)
 - [Refresh Authentication Tutorial](/app/tutorials/refresh_authentication.md)
 - [Authswap](https://github.com/caido-community/authswap) (GitHub)
 
