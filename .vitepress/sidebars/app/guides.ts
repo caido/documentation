@@ -446,6 +446,10 @@ export const guidesSidebar: DefaultTheme.SidebarItem[] = [
     text: "Workspace",
     items: [
       {
+        text: "Creating a Project",
+        link: "/app/guides/projects_creating",
+      },
+      {
         text: "Saving Projects",
         link: "/app/guides/projects_backups",
       },
