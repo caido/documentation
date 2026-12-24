@@ -31,6 +31,10 @@ export const guidesSidebar: DefaultTheme.SidebarItem[] = [
         link: "/dashboard/guides/create_team",
       },
       {
+        text: "Inviting Team Members",
+        link: "/dashboard/guides/invite_team_members",
+      },
+      {
         text: "Managing Licenses",
         link: "/dashboard/guides/licensing",
       },

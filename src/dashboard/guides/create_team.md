@@ -33,4 +33,4 @@ Once members have been added, **clicking** the <code><Icon icon="fas fa-arrow-ri
 
 ## Managing Team Members
 
-Once a team is created, members can be managed from the `Users` page of the Caido Dashboard.
+Once a team is created, members can be managed from the `Users` page of the Caido Dashboard. To invite more people, see [Inviting Team Members](/dashboard/guides/invite_team_members).
