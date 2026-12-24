@@ -102,6 +102,7 @@ Additional commands may be available depending on the Plugins you have installed
 | Command           | Description                | Default Keybinding | macOS Keybinding |
 |-------------------|----------------------------|--------------------|------------------|
 | Toggle Logs Panel | Enable/disable interception. |                    |                  |
+| Toggle OOB Panel  | Open or close the OOB Server panel. |                    |                  |
 
 ## Table
 
