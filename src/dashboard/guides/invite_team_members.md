@@ -40,7 +40,7 @@ The sidebar then shows team pages such as `Users`, `Billing`, and `Workspaces`.
 4. Enter the email address of the person you want to add.
 5. Select **Admin** or **Member** from the `Role` drop-down menu.
 6. Click on `Add`.
-7. Turn on `Assign a billable seat` if the invited person should receive a seat.
+7. Turn on `Assign a billable seat` to assign a seat automatically when you send the invitation.
 8. Click on `Send invitations`.
 
 <img alt="Invite team members dialog on the Manual entry tab." src="/_images/team_invite_manual.png" center/>
@@ -75,6 +75,10 @@ After the invitation is accepted, the new member appears on the `Users` page wit
 
 ## Assign a Seat
 
-Team members need a seat before they can access workspace instances. After the member is `Active`, assign a seat from the `Users` page.
+Team members need a seat before they can access workspace instances.
+
+If you assigned a seat when you sent the invitation, the seat is assigned automatically.
+
+If you skipped seat assignment during the invitation, wait until the member is `Active`, then assign a seat from the `Users` page.
 
 For the full seat assignment steps, see [Licensing](/dashboard/guides/licensing).

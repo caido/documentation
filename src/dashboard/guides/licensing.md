@@ -26,7 +26,7 @@ If your organization needs additional seats, purchase orders, security questionn
 
 ## Assigning Seats
 
-Invite members and wait until they appear as `Active` before assigning seats. For those steps, see [Inviting Team Members](/dashboard/guides/invite_team_members).
+You can assign a seat when you invite a member. If you skip that, wait until they appear as `Active` and assign a seat from the `Users` page. For those steps, see [Inviting Team Members](/dashboard/guides/invite_team_members).
 
 Once an account holds an active Team or Enterprise tier subscription, seats can be assigned to members with an <code><Icon icon="fas fa-check" /> Active</code> status by **clicking** the `Use seat` checkbox of a team member's row in the `Users` page.
 
