@@ -4,11 +4,11 @@ description: "A step-by-step guide to copying an OOB hostname, sending it in a r
 
 # Testing with Out-of-Band Interactions
 
+Out-of-band testing records callbacks that a target makes to a hostname from the `OOB Server` panel. Caido keeps those interactions in the current project, next to your other traffic.
+
 <ProContainer>
 <b>OOB</b> is only available to users with Individual or Team tier subscriptions.
 </ProContainer>
-
-Out-of-band testing records callbacks that a target makes to a hostname from the `OOB Server` panel. Caido keeps those interactions in the current project, next to your other traffic.
 
 ## Opening the OOB Server Panel
 
