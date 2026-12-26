@@ -89,6 +89,10 @@ export const quickstartSidebar: DefaultTheme.SidebarItem[] = [
             link: "/app/quickstart/search",
           },
           {
+            text: "OOB",
+            link: "/app/quickstart/oob",
+          },
+          {
             text: "Findings",
             link: "/app/quickstart/findings",
           },

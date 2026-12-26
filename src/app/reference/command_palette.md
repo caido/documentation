@@ -39,5 +39,6 @@ This page documents the Command Palette options available in Caido.
 | Findings | Send to Findings |
 | Runtime | Toggle Logs Panel |
 | Runtime | Toggle Convert Panel |
+| Runtime | Toggle OOB Panel |
 
 
