@@ -10,4 +10,4 @@ Accessible at [dashboard.caido.io](https://dashboard.caido.io), once authenticat
 
 - Update your profile information, preferences, and account settings.
 - View and manage your subscription, payment methods, and billing history.
-- Create and manage teams, invite members, and configure team settings and permissions.
+- Create and manage teams, [invite members](/dashboard/guides/invite_team_members), and configure team settings and permissions.
