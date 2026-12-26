@@ -377,10 +377,11 @@ Caido's **CSRF PoC Generator** builds proof-of-concept HTML from requests but do
 
 Collaborator Everywhere injects Burp Collaborator payloads into headers and parameters on in-scope traffic to surface SSRF, blind RCE, and other out-of-band issues.
 
-Caido has no extension that auto-injects OAST payloads across in-scope traffic like Collaborator Everywhere. A similar workflow could be assembled from a **Passive Workflow**, **QuickSSRF**, and an environment variable for the interaction domain, but that integration is not built or shipped as a single equivalent.
+Caido has no extension that auto-injects OAST payloads across in-scope traffic like Collaborator Everywhere. Copy a hostname from the native [OOB](/app/quickstart/oob.md) panel and place it in requests yourself. A similar automatic workflow could be assembled from a **Passive Workflow** and an environment variable for the interaction domain, but that integration is not built or shipped as a single equivalent.
 
 #### Resources
 
+- [OOB](/app/quickstart/oob.md)
 - [QuickSSRF](https://github.com/caido-community/quickssrf) (GitHub)
 - [Passive Workflows](/app/concepts/workflows_intro.md#passive-workflows)
 - [Collaborator](/burp-suite/core/tools.md#collaborator)

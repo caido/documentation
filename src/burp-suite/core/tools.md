@@ -204,10 +204,12 @@ Caido offers the **Sequencer** community plugin to collect tokens from traffic a
 
 Burp includes an out-of-band interaction server for detecting blind SSRF, XXE, and similar vulnerabilities.
 
-Caido supports out-of-band interaction testing through community plugins such as **QuickSSRF**, **OmniOAST**, or **SLCyber Tools** (Surf for SSRF). Caido does not ship a built-in Collaborator server; dedicated plugins provide the same capability.
+Caido includes a native **OOB** panel for Individual and Team subscriptions. Open **OOB** in the bottom bar, copy the hostname, and review DNS, HTTP, and other interactions in the project. Community plugins such as **QuickSSRF**, **OmniOAST**, and **SLCyber Tools** (Surf for SSRF) remain available when you need another provider.
 
 #### Resources
 
+- [OOB](/app/quickstart/oob.md)
+- [Testing with Out-of-Band Interactions](/app/guides/oob_testing.md)
 - [QuickSSRF](https://github.com/caido-community/quickssrf) (GitHub)
 - [OmniOAST](https://github.com/hahwul/OmniOAST) (GitHub)
 - [SLCyber Tools](https://github.com/caido-community/slcyber-tools) (GitHub)

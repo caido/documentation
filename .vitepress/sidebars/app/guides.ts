@@ -412,6 +412,15 @@ export const guidesSidebar: DefaultTheme.SidebarItem[] = [
     ],
   },
   {
+    text: "OOB",
+    items: [
+      {
+        text: "Testing with Out-of-Band Interactions",
+        link: "/app/guides/oob_testing",
+      },
+    ],
+  },
+  {
     text: "Exports",
     items: [
       {
