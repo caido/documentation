@@ -28,6 +28,11 @@ The editor of the `Create Finding` node contains input fields for all of the pro
 Descriptions support Markdown syntax.
 :::
 
+::: info
+The `Title` and `Description` fields support [interpolation](/app/reference/workflow_interpolation.md).
+`Reporter` and `Dedupe Key` accept static strings only.
+:::
+
 <img alt="The Create Finding node editor." src="/_images/workflows_create_finding_editor.png" center>
 
 ## Creating a Finding with JavaScript

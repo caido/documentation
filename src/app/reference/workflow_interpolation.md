@@ -11,6 +11,25 @@ expressions can take the following shapes:
 - [Inline](#inline-evaluation)
 - [Code Blocks](#tagged-code-blocks)
 
+## Supported Fields
+
+Interpolation currently runs in the `Title` and `Description` fields of the
+[Create Finding](/app/guides/workflows_findings.md) node.
+
+| Node | Field | Interpolation |
+|------|-------|---------------|
+| Create Finding | `Title` | Supported. |
+| Create Finding | `Description` | Supported. |
+| Create Finding | `Reporter` | Not supported. The value is stored as a static string. |
+| Create Finding | `Dedupe Key` | Not supported. The value is stored as a static string. |
+
+::: info
+`Title` supports [inline](#inline-evaluation) interpolation.
+`Description` supports inline interpolation and [tagged code blocks](#tagged-code-blocks).
+:::
+
+Type `<%` in a supported field to open autocomplete for available values.
+
 ## Inline Evaluation
 
 Inline interpolation uses `<% %>` delimiters to execute JavaScript expressions
@@ -19,9 +38,19 @@ and output results in-place within text. For example:
 ```md
 # Found <% issue_count %> issues
 ```
+
 ::: warning NOTE
 The example above assumes a `issue_count` variable was previously declared.
 :::
+
+To insert a value from an earlier node, use that node's
+[alias](/app/concepts/workflows_nodes.html#aliases). For a passive workflow that
+starts with `On Intercept Request`, the following `Title` includes the request
+method:
+
+```md
+<% on_intercept_request.request.getMethod() %> request
+```
 
 ### Escaping
 
@@ -65,7 +94,7 @@ simple `<% variable %>` interpolations for improved readability.
 
 ## Javascript Engine
 
-Interpolation uses [Caido's JavaScript runtime environment](/app/concepts/workflows_js.md). Refer to the [runtime documentaion](https://developer.caido.io/concepts/runtime.html) for detailed
+Interpolation uses [Caido's JavaScript runtime environment](/app/concepts/workflows_js.md). Refer to the [runtime documentation](https://developer.caido.io/concepts/runtime.html) for detailed
 technical specifications.
 
 ### Accessing Previous Nodes

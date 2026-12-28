@@ -16,7 +16,7 @@ description: "Find detailed reference information on Caido workflow nodes includ
 | Javascript | Runs JavaScript. |
 | Shell | Runs a shell command. |
 | Check Finding | Checks if a finding already exists. |
-| Create Finding | Reports a finding to the system. |
+| Create Finding | Reports a finding to the system. `Title` and `Description` support [interpolation](/app/reference/workflow_interpolation.md). |
 | In Scope | Checks if a request is in-scope. |
 | Matches HTTPQL | Matches a request/response against an HTTPQL query statement. |
 | Set Color | Sets the traffic table request row color. |
@@ -33,7 +33,7 @@ description: "Find detailed reference information on Caido workflow nodes includ
 | Javascript | Runs JavaScript. |
 | Shell | Runs a shell command. |
 | Check Finding | Checks if a finding already exists. |
-| Create Finding | Reports a finding to the system. |
+| Create Finding | Reports a finding to the system. `Title` and `Description` support [interpolation](/app/reference/workflow_interpolation.md). |
 | In Scope | Checks if a request is in-scope. |
 | Matches HTTPQL | Matches a request/response against an HTTPQL query statement. |
 | Set Color | Sets the traffic table request row color. |
