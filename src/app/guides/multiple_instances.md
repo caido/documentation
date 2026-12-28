@@ -10,7 +10,7 @@ Use this guide to run more than one Caido instance at the same time, then open e
 Ensure any additional instances are using unique ports and data storage locations.
 :::
 
-## Caido CLI
+## Running instances with Caido CLI
 
 To run multiple instances of Caido simultaneously, launch the Caido CLI with the `--listen <address:port>` and `--data-path <location>` arguments.
 
@@ -20,7 +20,7 @@ Then, [import the CA certificate](/app/guides/ca_certificate_importing.md) of th
 
 <img alt="Using the Caido desktop application and browser user interface." src="/_images/multiple_instances.png" center/>
 
-## Desktop Application
+## Running instances with Caido Desktop
 
 Caido Desktop can connect to several instances at the same time. Each connection opens in its own window, so you can keep a local instance and a remote instance available together.
 
