@@ -50,6 +50,16 @@ For example, to account for all subdomains of `example.com`, add `*.example.com`
 
 :::
 
+#### IPv6 Addresses
+
+IPv6 addresses are valid targets. Enter one address per line in the `In Scope` or `Out of Scope` field. Each entry is compared to the request `Host` header.
+
+On ports `80` and `443`, the header is the bracketed address. Add `[::1]` to match those requests.
+
+On any other port, the `Host` header includes the port. A request to `[::1]` on port `8000` has a `Host` header of `[::1]:8000`, so add `[::1]:8000` to the list.
+
+<img alt="An IPv6 address and port in the In Scope list." src="/_images/scopes_ipv6.png" center>
+
 Once you have defined the target lists, **click** on the <code><Icon icon="fas fa-floppy-disk" /> Save</code> button to update and save the scope preset.
 
 <img alt="Saving a scope preset." src="/_images/scopes_save.png" center>
