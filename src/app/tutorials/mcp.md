@@ -28,76 +28,93 @@ With contextual awareness of a project's proxied traffic, extensions, and config
 - List and switch between projects.
 - List workflows and filter presets.
 
-[View a complete list of the individual tools.](https://github.com/c0tton-fluff/caido-mcp-server?tab=readme-ov-file#tools)
+[View a complete list of the individual tools.](https://github.com/c0tton-fluff/caido-mcp-server?tab=readme-ov-file#mcp-tools)
 
 ### Installation
 
-To install the Caido MCP Server:
-
-1. Clone the repository.
+To install the latest Caido MCP Server on Linux or macOS:
 
 ```bash
-git clone --branch v1.1.0 https://github.com/c0tton-fluff/caido-mcp-server.git
+curl -fsSL https://raw.githubusercontent.com/c0tton-fluff/caido-mcp-server/main/install.sh | bash
 ```
 
-2. Navigate into the root directory.
+The installer places the binary in `~/.local/bin`. Add that directory to your `PATH` if it is not already included.
+
+On Windows, or if you prefer another method, download a pre-built binary from [Releases](https://github.com/c0tton-fluff/caido-mcp-server/releases) or install with the Go toolchain (_Go 1.25 or later_):
 
 ```bash
-cd caido-mcp-server
+go install github.com/c0tton-fluff/caido-mcp-server/v4/cmd/caido-mcp-server@latest
 ```
 
-3. Compile the server.
+The Go install places the binary in `$(go env GOPATH)/bin`.
 
-::: code-group
-```bash [Linux/macOS]
-go build -o caido-mcp-server .
-```
-
-```powershell [Windows]
-go build -o caido-mcp-server.exe .
-```
-:::
-
-[View alternative installation methods.](https://github.com/c0tton-fluff/caido-mcp-server?tab=readme-ov-file#install)
+[View alternative installation methods.](https://github.com/c0tton-fluff/caido-mcp-server?tab=readme-ov-file#1-install)
 
 ### Configuration
 
-Once the server is installed, to connect it to Caido:
+Once the server is installed, connect it to Caido. Launch Caido first, then choose one of the following authentication methods.
 
-1. Launch Caido.
+#### Access token
 
-2. Execute the `login` command with the listening address of the Caido instance as the value of the `-u` argument.
+This server authenticates with the access token from your local Caido login session. A Caido Cloud Personal Access Token (_prefixed `caido_`_) will **not** authenticate against a local instance.
+
+1. Open the Caido developer tools (_`CTRL`+`SHIFT`+`I`_) and run the following in the **Console** tab:
+
+```javascript
+JSON.parse(localStorage.CAIDO_AUTHENTICATION).accessToken
+```
+
+2. Copy the returned token. You will pass it to the MCP client as the `CAIDO_ACCESS_TOKEN` environment variable.
+
+::: info
+This token expires after about 7 days. For a long-lived setup, use the OAuth device flow below, which refreshes automatically.
+:::
+
+#### OAuth device flow
+
+1. Execute the `login` command with the listening address of the Caido instance as the value of the `CAIDO_URL` environment variable.
 
 ::: code-group
 ```bash [Linux/macOS]
-caido-mcp-server login -u http://127.0.0.1:8080
+CAIDO_URL=http://127.0.0.1:8080 caido-mcp-server login
 ```
 
 ```powershell [Windows]
-caido-mcp-server.exe login -u http://127.0.0.1:8080
+$env:CAIDO_URL = "http://127.0.0.1:8080"
+caido-mcp-server.exe login
 ```
 :::
 
-3. **Click** on the `Allow` button to authorize the server.
+2. **Click** on the `Allow` button to authorize the server.
 
 <img alt="OAuth client authorization." src="/_images/mcp_auth.png" width=350px center>
 
+The token is saved under `~/.caido-mcp/tokens/`. Use the same `CAIDO_URL` value in both the `login` command and your MCP client configuration.
+
 ## Configuring an MCP Client
 
-Once the server is installed, configured, and you are authenticated, models/agents can be configured as clients.
+Once the server is installed and you are authenticated, models/agents can be configured as clients.
+
+Replace the value of the `command` key with the full path to your `caido-mcp-server` binary. After the install script, this is typically `~/.local/bin/caido-mcp-server`. After a Go install, this is typically `$(go env GOPATH)/bin/caido-mcp-server`.
+
+If you authenticated with an access token, add `CAIDO_ACCESS_TOKEN` to the `env` object. If you used the OAuth device flow, omit that variable.
+
+::: tip
+To advertise 2 tools instead of the full tool list, add `--code-mode` to the `args` array: `["serve", "--code-mode"]`.
+:::
 
 ### Cursor
 
 To use the Caido MCP Server with the Cursor desktop application:
 
-1. Create a `~/.cursor/mcp.json` file with the following content (_ensure to replace the value of the `command` key with the path location of your `caido-mcp-server` binary_).
+1. Create a `~/.cursor/mcp.json` file with the following content.
 
 ::: code-group
 ```json [Linux/macOS]
 {
   "mcpServers": {
     "caido": {
-      "command": "/Users/ninjeeter/caido-mcp-server/caido-mcp-server",
+      "command": "/Users/ninjeeter/.local/bin/caido-mcp-server",
       "args": ["serve"],
       "env": {
         "CAIDO_URL": "http://127.0.0.1:8080"
@@ -111,7 +128,7 @@ To use the Caido MCP Server with the Cursor desktop application:
 {
   "mcpServers": {
     "caido": {
-      "command": "C:\\Users\\ninje\\caido-mcp-server\\caido-mcp-server.exe",
+      "command": "C:\\Users\\ninje\\go\\bin\\caido-mcp-server.exe",
       "args": ["serve"],
       "env": {
         "CAIDO_URL": "http://127.0.0.1:8080"
@@ -150,14 +167,14 @@ A new Replay session will be created and a summary of the request and response w
 
 To use the Caido MCP Server with the Claude CLI tool:
 
-1. In the configuration object of the `~/.claude.json` file, add the following `mcpServers` object as a field (_ensure to replace the value of the `command` key with the path location of your `caido-mcp-server` binary_).
+1. In the configuration object of the `~/.claude.json` file, add the following `mcpServers` object as a field.
 
 ::: code-group
 ```json [Linux/macOS]
 "mcpServers": {
   "caido": {
     "type": "stdio",
-    "command": "/Users/ninjeeter/caido-mcp-server/caido-mcp-server",
+    "command": "/Users/ninjeeter/.local/bin/caido-mcp-server",
     "args": ["serve"],
     "env": {
       "CAIDO_URL": "http://127.0.0.1:8080"
@@ -170,7 +187,7 @@ To use the Caido MCP Server with the Claude CLI tool:
 "mcpServers": {
   "caido": {
     "type": "stdio",
-    "command": "C:\\Users\\ninje\\caido-mcp-server\\caido-mcp-server.exe",
+    "command": "C:\\Users\\ninje\\go\\bin\\caido-mcp-server.exe",
     "args": ["serve"],
     "env": {
       "CAIDO_URL": "http://127.0.0.1:8080"
