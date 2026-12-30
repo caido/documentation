@@ -34,3 +34,7 @@ To remove a shortcut keybinding, **click** on the command row from the table and
 Some commands cannot share shortcuts. When a conflict occurs, Caido displays a warning listing the commands using the shortcut and indicating which command takes precedence. To resolve the conflict, choose a different shortcut or unset one of the shortcuts.
 
  <img alt="Assigning the same shortcut to multiple commands." src="/_images/shortcuts_same_command.png" center/>
+
+## Import or Export Shortcuts
+
+You can save your shortcuts to a file, or apply shortcuts from a file, in [Importing and Exporting Settings](/app/guides/settings_import_export.md).
