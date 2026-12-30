@@ -11,3 +11,7 @@ To use the output of a workflow node as the input of a connected downstream node
 ::: tip
 View the [Workflow Node Data Types](/app/reference/workflow_data_types.md) reference to learn which input and output types are exact matches, compatible, and incompatible with one another.
 :::
+
+::: tip
+To insert node output into finding text, use [interpolation](/app/reference/workflow_interpolation.md) in the `Create Finding` `Title` and `Description` fields.
+:::
