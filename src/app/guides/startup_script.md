@@ -18,9 +18,9 @@ A new instance must be claimed before anyone can log in. For unattended deployme
 
 1. Open the [Caido Dashboard](https://dashboard.caido.io).
 2. Select your Team workspace.
-3. Open `Registration Keys`.
-4. **Click** `Create Key`.
-5. Set a description, prefix, and expiration. Enable `Reusable` if the key will claim more than one instance.
+3. Open **Registration Keys**.
+4. Click **Create Key**.
+5. Set a description, prefix, and expiration. Enable **Reusable** if the key will claim more than one instance.
 
 Copy the key. Registration keys start with `ckey_`.
 
@@ -91,7 +91,7 @@ You can also use the SDK as the only setup path. In that case, launch the instan
 
 ### Read Workflows from the Current Instance
 
-Connect to the instance you want to copy and list its workflows. Each workflow includes a `definition` object that you can pass to `client.workflow.create()` on the new instance.
+Connect to the instance you want to copy and list its workflows. Each workflow includes a `definition` object, a `global` scope flag, and an `enabled` flag. Pass those values to the new instance so the copy keeps the same scope and enabled state.
 
 ```typescript
 import { Client } from "@caido/sdk-client";
@@ -112,8 +112,18 @@ async function main() {
       continue;
     }
 
-    console.log(workflow.name, workflow.global);
-    console.log(JSON.stringify(workflow.definition, null, 2));
+    console.log(
+      JSON.stringify(
+        {
+          name: workflow.name,
+          global: workflow.global,
+          enabled: workflow.enabled,
+          definition: workflow.definition,
+        },
+        null,
+        2,
+      ),
+    );
   }
 }
 
@@ -204,60 +214,80 @@ async function main() {
   }
 
   // Minimal Convert workflow (Base64 Decode) for testing.
-  // Replace with output from read-workflows.ts when copying your own.
-  const workflowDefinition: Record<string, unknown> = {
-    edition: 2,
-    id: "01950000-0000-7000-8000-000000000001",
-    kind: "convert",
-    name: "Test Base64 Decode",
-    description: "Sample workflow created by configure.ts",
-    graph: {
-      nodes: [
-        {
-          id: 0,
-          alias: "convert_start",
-          definition_id: "caido/convert-start",
-          display: { x: 0, y: 0 },
-          inputs: [],
-          name: "Convert Start",
-          version: "0.1.0",
-        },
-        {
-          id: 1,
-          alias: "base64_decode",
-          definition_id: "caido/base64-decode",
-          display: { x: 0, y: 150 },
-          inputs: [],
-          name: "Base64 Decode",
-          version: "0.1.0",
-        },
-        {
-          id: 2,
-          alias: "convert_end",
-          definition_id: "caido/convert-end",
-          display: { x: 0, y: 300 },
-          inputs: [],
-          name: "Convert End",
-          version: "0.1.0",
-        },
-      ],
-      edges: [
-        {
-          source: { exec_alias: "exec", node_id: 0 },
-          target: { exec_alias: "exec", node_id: 1 },
-        },
-        {
-          source: { exec_alias: "exec", node_id: 1 },
-          target: { exec_alias: "exec", node_id: 2 },
-        },
-      ],
-    },
+  // Replace with output from the read script when copying your own.
+  const workflowCopy = {
+    global: true,
+    enabled: true,
+    definition: {
+      edition: 2,
+      id: "01950000-0000-7000-8000-000000000001",
+      kind: "convert",
+      name: "Test Base64 Decode",
+      description: "Sample workflow created by configure.ts",
+      graph: {
+        nodes: [
+          {
+            id: 0,
+            alias: "convert_start",
+            definition_id: "caido/convert-start",
+            display: { x: 0, y: 0 },
+            inputs: [],
+            name: "Convert Start",
+            version: "0.1.0",
+          },
+          {
+            id: 1,
+            alias: "base64_decode",
+            definition_id: "caido/base64-decode",
+            display: { x: 0, y: 150 },
+            inputs: [
+              {
+                alias: "data",
+                value: {
+                  data: "$convert_start.data",
+                  kind: "ref",
+                },
+              },
+            ],
+            name: "Base64 Decode",
+            version: "0.1.0",
+          },
+          {
+            id: 2,
+            alias: "convert_end",
+            definition_id: "caido/convert-end",
+            display: { x: 0, y: 300 },
+            inputs: [
+              {
+                alias: "data",
+                value: {
+                  data: "$base64_decode.data",
+                  kind: "ref",
+                },
+              },
+            ],
+            name: "Convert End",
+            version: "0.1.0",
+          },
+        ],
+        edges: [
+          {
+            source: { exec_alias: "exec", node_id: 0 },
+            target: { exec_alias: "exec", node_id: 1 },
+          },
+          {
+            source: { exec_alias: "exec", node_id: 1 },
+            target: { exec_alias: "exec", node_id: 2 },
+          },
+        ],
+      },
+    } as Record<string, unknown>,
   };
 
-  if (Object.keys(workflowDefinition).length > 0) {
+  if (Object.keys(workflowCopy.definition).length > 0) {
     const workflowName =
-      typeof workflowDefinition["name"] === "string"
-        ? workflowDefinition["name"]
+      typeof workflowCopy.definition["name"] === "string"
+        ? workflowCopy.definition["name"]
         : undefined;
     const existingWorkflows = await client.workflow.list();
     const alreadyExists =
@@ -266,15 +296,18 @@ async function main() {
 
     if (!alreadyExists) {
       const created = await client.workflow.create({
-        definition: workflowDefinition,
-        global: true,
+        definition: workflowCopy.definition,
+        global: workflowCopy.global,
       });
+      if (created.enabled !== workflowCopy.enabled) {
+        await client.workflow.toggle(created.id, workflowCopy.enabled);
+      }
       console.log("Created workflow:", created.name);
     } else {
       console.log("Workflow already exists:", workflowName);
     }
   } else {
-    console.log("Skipped workflow creation: workflowDefinition is empty");
+    console.log("Skipped workflow creation: workflow definition is empty");
   }
 
   const environments = await client.environment.list();
