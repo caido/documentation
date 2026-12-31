@@ -364,7 +364,7 @@ To create a new instance:
 
 <img alt="Creating a new remote instance." src="/_images/remote_instance_desktop.png" center/>
 
-Once authenticated, the remote instance GUI will be available via the desktop application.
+Once authenticated, the remote instance GUI will be available via the desktop application. To keep that remote instance open alongside a local instance, see [Running Multiple Instances](/app/guides/multiple_instances.md).
 
 ::: tip
 To automate headless Caido instances via scripting, view the [Orchestrating Caido Headless](/app/tutorials/headless_orchestration.md) tutorial.

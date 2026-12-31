@@ -6,7 +6,7 @@ description: "Understand the core concepts behind Caido instances - the client/s
 
 An **instance** of Caido is effectively a directory on disk that contains the settings, projects, secrets, plugins, etc. that are created by Caido at runtime.
 
-This abstraction allows you to manage multiple, separate instances of Caido on a single device.
+This abstraction allows you to manage multiple, separate instances of Caido on a single device. The desktop application can keep more than one of those instances open at the same time. See [Running Multiple Instances](/app/guides/multiple_instances.md).
 
 ## Local vs Remote
 
