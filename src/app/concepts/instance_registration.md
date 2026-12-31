@@ -60,3 +60,5 @@ sequenceDiagram
 ```
 
 Check our guide on [how to create a registration key](/dashboard/guides/create_registration_key) to get started.
+
+To launch new instances from an existing setup, see [Building a Startup Script](/app/guides/startup_script).

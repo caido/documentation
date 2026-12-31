@@ -20,6 +20,8 @@ caido-cli --config /path/to/caido.yaml
 - Installation of the [YAML VSCode extension](https://marketplace.cursorapi.com/items/?itemName=redhat.vscode-yaml) and naming the configuration file as `caido.yaml` provides auto-completion and validation of the configuration file.
 
 - The development of options is ongoing. To request an option property, [submit a templated issue.](https://github.com/caido/caido/issues/new?template=feature.md&title=New%20Configuration%20File%20Option)
+
+- To copy an existing instance into a configuration file or SDK script, see [Building a Startup Script](/app/guides/startup_script).
 :::
 
 ## Example

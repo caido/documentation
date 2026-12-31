@@ -42,6 +42,10 @@ export const guidesSidebar: DefaultTheme.SidebarItem[] = [
         link: "/app/guides/config",
       },
       {
+        text: "Building a Startup Script",
+        link: "/app/guides/startup_script",
+      },
+      {
         text: "Adding AI Provider API Keys",
         link: "/app/guides/ai",
       },

@@ -250,3 +250,5 @@ Will be added soon
 ## Next Steps
 
 For a complete working example, check out the [caido-community/cicd-example](https://github.com/caido-community/cicd-example) repository.
+
+To copy the setup of an existing instance into a YAML file or SDK script, see [Building a Startup Script](/app/guides/startup_script).
