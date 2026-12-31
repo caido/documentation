@@ -15,6 +15,7 @@ The `Workspace` interface lists all the Caido projects and any backups of your i
 
 ::: tip HOW-TO GUIDES
 
+- [Creating a Project](/app/guides/projects_creating.md)
 - [Saving Projects](/app/guides/projects_backups.md)
 - [Recovering Read-Only Projects](/app/guides/projects_recovering.md)
 :::
