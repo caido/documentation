@@ -18,6 +18,7 @@ The `Match & Replace` interface gives you the ability to create rules that will 
 - [Selecting a Traffic Source](/app/guides/match_replace_sources.md)
 - [Adding a Header](/app/guides/match_replace_header.md)
 - [Using Capturing Groups](/app/guides/match_replace_capturing.md)
+- [Using Environment Variables](/app/guides/match_replace_environment_variables.md)
 - [Encoding Body Data](/app/guides/match_replace_encoding.md)
 - [Testing Rules](/app/guides/match_replace_testing.md)
 :::
