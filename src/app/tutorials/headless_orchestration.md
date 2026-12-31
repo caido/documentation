@@ -347,3 +347,5 @@ The script performs the following operations:
 Your instance is now configured, you can start using it directly as an operator or via further scripting.
 
 You can also check out our tutorial on [GitHub Actions](./github_action.md).
+
+To copy the setup of an existing instance into a YAML file or SDK script, see [Building a Startup Script](/app/guides/startup_script).
